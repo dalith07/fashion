@@ -102,13 +102,13 @@ export const AnimatedThemeToggler = ({
         hover:cursor-pointer
 
         bg-background dark:bg-accent-foreground
-      text-accent-foreground dark:text-accent       
+      text-accent-foreground dark:text-accent hover:scale-105 hover:bg-accent      
         `,
         className
       )}
       {...props}
     >
-      {isDark ? <Sun size={22} /> : <Moon size={22} />}
+      {isDark ? <Sun size={22} className="text-red-500" /> : <Moon size={22} />}
       <span className="sr-only">Toggle theme</span>
     </button>
   )

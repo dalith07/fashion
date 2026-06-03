@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { Recursive, Geist } from "next/font/google";
+import { headers } from "next/headers";
 import "./globals.css";
-import Navbar from "@/components/navbar/header";
 import { cn } from "@/lib/utils";
-import Footer from "@/components/footer";
+import { routing } from "@/i18n/routing";
 
 const geist = Geist({ subsets: ['latin'], variable: '--font-sans' });
 
@@ -23,12 +23,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={cn(recursive.className, "font-sans", geist.variable)}>
-      <body suppressHydrationWarning>
-        <Navbar />
-        {children}
-        <Footer />
-      </body>
+    <html lang="en"
+      className={cn(recursive.className, "font-sans", geist.variable)}
+      suppressHydrationWarning
+    >
+      <body suppressHydrationWarning>{children}</body>
     </html>
   );
 }

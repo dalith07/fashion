@@ -3,12 +3,14 @@
 import { motion } from "framer-motion";
 import { Play, Star } from "lucide-react";
 import Image from "next/image";
+import { useSkipEntranceMotion } from "@/hooks/use-skip-entrance-motion";
 
 export default function HeroSection() {
+    const skipMotion = useSkipEntranceMotion();
     return (
         <section className="relative mt-20 overflow-hidden bg-[#f7f5f2] dark:bg-black min-h-screen flex items-center justify-center px-6 py-20">
             {/* BACKGROUND GRID */}
-            <div className="absolute inset-0 opacity-30 bg-[radial-gradient(#00000015_1px,transparent_1px)] bg-size-[20px_20px] dark:bg-[radial-gradient(#ffffff10_1px,transparent_1px)]" />
+            <div className="absolute inset-0 opacity-70 bg-[radial-gradient(#00000015_1px,transparent_1px)] bg-size-[20px_20px] dark:bg-[radial-gradient(#ffffff10_1px,transparent_1px)]" />
 
             {/* GLOW */}
             <div className="absolute top-20 left-10 w-72 h-72 bg-purple-500/20 blur-3xl rounded-full" />
@@ -19,9 +21,9 @@ export default function HeroSection() {
                 <div className="grid lg:grid-cols-2 gap-14 items-center">
                     {/* LEFT */}
                     <motion.div
-                        initial={{ opacity: 0, y: 40 }}
+                        initial={skipMotion ? false : { opacity: 0, y: 40 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.7 }}
+                        transition={{ duration: skipMotion ? 0 : 0.7 }}
                     >
                         <h1 className="text-5xl sm:text-6xl lg:text-7xl leading-tight font-black tracking-tight text-black dark:text-white">
                             Your AI Stylist
@@ -101,21 +103,24 @@ export default function HeroSection() {
 
                     {/* RIGHT IMAGE */}
                     <motion.div
-                        initial={{ opacity: 0, scale: 0.9 }}
+                        initial={skipMotion ? false : { opacity: 0, scale: 0.9 }}
                         animate={{ opacity: 1, scale: 1 }}
-                        transition={{ duration: 0.7 }}
+                        transition={{ duration: skipMotion ? 0 : 1 }}
                         className="relative"
                     >
 
                         {/* MAIN CARD */}
-                        <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-linear-to-br from-[#0d1117] to-[#111827] p-4 shadow-2xl">
+                        {/* <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-linear-to-br from-[#0d1117] to-[#111827] p-4 shadow-2xl"> */}
+                        <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-linear-to-br from-[#0d1117] to-[#111827] shadow-2xl">
 
                             <Image
-                                src="/fashion-ai.png"
+                                src="/image_hero-section.jpg"
                                 alt="Fashion AI"
                                 width={800}
                                 height={900}
-                                className="rounded-[1.5rem] object-cover"
+                                draggable={false}
+                                priority
+                                className="rounded-[1.5rem] object-cover select-none pointer-events-none"
                             />
 
                             {/* FLOATING CARD 1 */}

@@ -112,6 +112,10 @@ import Link from "next/link";
 import { Menu, X, Home, ShoppingBag, Sparkles, CreditCard } from "lucide-react";
 import ThemeButton from "../dark-light-button";
 import { motion } from "framer-motion";
+import { Button } from "../ui/button";
+import { useTranslations } from "next-intl";
+import LanguageSwitcher from "../LanguageSwitcher";
+import { useSkipEntranceMotion } from "@/hooks/use-skip-entrance-motion";
 
 type NavItem = {
     href: string;
@@ -121,8 +125,8 @@ type NavItem = {
 
 export default function Navbar() {
     const [open, setOpen] = useState(false);
-
     const [scrolled, setScrolled] = useState(false);
+    const skipMotion = useSkipEntranceMotion();
 
     useEffect(() => {
         const handleScroll = () => {
@@ -140,15 +144,16 @@ export default function Navbar() {
         { href: "/pricing", label: "Pricing", icon: CreditCard },
     ];
 
+    const t = useTranslations("auth");
     return (
         // <header className="fixed top-4 left-0 w-full z-50 ">
         <motion.header
-            initial={{ y: -100, opacity: 0 }}
+            initial={skipMotion ? false : { y: -100, opacity: 0 }}
             animate={{
                 y: scrolled ? 0 : -10,
                 opacity: scrolled ? 1 : 0.9,
             }}
-            transition={{ duration: 0.4 }}
+            transition={{ duration: skipMotion ? 0 : 0.4 }}
             className={`fixed top-4 left-0 w-full z-50 transition-all duration-300`}
         >
             <nav className="max-w-5xl mx-auto bg-white/80 dark:bg-black/60 backdrop-blur-xl rounded-full shadow-md px-6 h-14 flex items-center justify-between">
@@ -177,11 +182,19 @@ export default function Navbar() {
 
                 {/* Right CTA */}
                 <div className="flex items-center gap-3">
+
+                    <LanguageSwitcher />
+
+
                     <ThemeButton />
 
-                    <button className="bg-black text-white dark:bg-white dark:text-black px-4 py-1.5 rounded-full text-sm hover:scale-105 transition">
+                    <Button>
                         Try Free
-                    </button>
+                    </Button>
+
+                    <Button variant="outline" >
+                        {t("signin")}
+                    </Button>
 
                     {/* Mobile */}
                     <button className="md:hidden" onClick={() => setOpen(!open)}>

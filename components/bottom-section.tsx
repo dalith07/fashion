@@ -14,14 +14,14 @@ export default function BottomSection() {
                     transition={{ duration: 0.6 }}
                     className="text-4xl sm:text-5xl font-black text-black dark:text-white"
                 >
-                    Ready to upgrade your fashion game?
+                    Digitize Your Closet
                 </motion.h2>
 
                 <p className="mt-6 text-zinc-600 dark:text-zinc-400">
-                    Start generating AI outfits and grow your creator brand today.
+                    Automatically remove backgrounds and categorize your items in seconds.
                 </p>
 
-                <div className="mt-10 flex justify-center gap-4">
+                {/* <div className="mt-10 flex justify-center gap-4">
                     <button className="px-7 py-4 rounded-full bg-black text-white hover:scale-105 duration-300">
                         Get Started
                     </button>
@@ -29,7 +29,7 @@ export default function BottomSection() {
                     <button className="px-7 py-4 rounded-full border border-black/20 dark:border-white/10 hover:scale-105 duration-300">
                         Learn More
                     </button>
-                </div>
+                </div> */}
             </div>
         </section>
     );

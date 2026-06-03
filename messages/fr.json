@@ -1,0 +1,10 @@
+{
+  "auth": {
+    "signin": "Se connecter",
+    "signup": "S'inscrire",
+    "noAccount": "Vous n'avez pas de compte ?"
+  },
+  "Hero": {
+    "title": "Votre Styliste IA"
+  }
+}

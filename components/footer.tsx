@@ -10,7 +10,7 @@ export default function Footer() {
             <div className="relative max-w-7xl mx-auto grid md:grid-cols-4 gap-10">
                 {/* brand */}
                 <div>
-                    <h1 className="text-2xl font-bold">Global MarketX</h1>
+                    <h1 className="text-2xl font-bold">FitMuseAI</h1>
                     <p className="text-sm text-zinc-400 mt-4 leading-relaxed">
                         AI-powered fashion platform helping creators generate viral outfits instantly.
                     </p>
