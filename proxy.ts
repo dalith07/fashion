@@ -71,6 +71,10 @@ export default auth((req) => {
   return intlResponse;
 });
 
+// export const config = {
+//   matcher: ["/", "/(en|fr|ar)/:path*", "/((?!_next|.*\\..*).*)"],
+// };
+
 export const config = {
-  matcher: ["/", "/(en|fr|ar)/:path*", "/((?!_next|.*\\..*).*)"],
+  matcher: ["/", "/(en|fr|ar)/:path*", "/((?!api|_next|_vercel|.*\\..*).*)"],
 };

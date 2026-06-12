@@ -9,6 +9,10 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: "https",
+        hostname: "**", // يسمح بكل الدومينات
+      },
+      {
+        protocol: "https",
         hostname: "i.pravatar.cc",
       },
       {
@@ -52,6 +56,11 @@ const nextConfig: NextConfig = {
       {
         protocol: "https",
         hostname: "upload.wikimedia.org",
+        pathname: "/**",
+      },
+      {
+        protocol: "https",
+        hostname: "cdn.fashn.ai",
         pathname: "/**",
       },
     ],
